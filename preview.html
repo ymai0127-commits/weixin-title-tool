@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>微信公众号爆款标题生成器</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial;
+            background: #f5f6f7;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin-top: 60px;
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #07c160;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .result {
+            margin-top: 20px;
+        }
+
+        .item {
+            background: #f7f7f7;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .item:hover {
+            background: #e6f7ec;
+        }
+
+        .tips {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔥 公众号爆款标题生成器</h1>
+
+    <input id="topic" placeholder="请输入你的内容主题，例如：AI找工作 / 副业赚钱 / 自我提升">
+
+    <button onclick="generateTitles()">生成标题</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="tips">点击标题可复制 ✨</div>
+</div>
+
+<script>
+function generateTitles() {
+    const topic = document.getElementById("topic").value.trim();
+    const result = document.getElementById("result");
+    
+    if (!topic) {
+        alert("请输入主题！");
+        return;
+    }
+
+    const templates = [
+        `我劝你，${topic}一定要早点开始`,
+        `${topic}，普通人逆袭最快的方法`,
+        `做了3个月${topic}，我彻底改变了`,
+        `为什么你做不好${topic}？真相太扎心`,
+        `${topic}，99%的人都做错了`,
+        `停止无效努力：${topic}的正确打开方式`,
+        `看完这篇，你就懂${topic}的底层逻辑`,
+        `${topic}，是我今年做过最正确的决定`,
+        `普通人靠${topic}翻身，真的可行吗？`,
+        `${topic}：从0到1的完整指南（建议收藏）`,
+        `别再盲目做${topic}了，这才是关键`,
+        `${topic}背后，藏着一个残酷真相`,
+        `如果重来一次，我一定先做${topic}`,
+        `${topic}做对了，你的人生会开挂`,
+        `关于${topic}，我有一些不成熟的建议`,
+        `所有人都低估了${topic}的重要性`,
+        `${topic}，是普通人最容易忽略的机会`,
+        `一篇讲透：${topic}到底怎么做`,
+        `${topic}能赚到钱的人，都做对了这几点`,
+        `你和高手之间，只差一个${topic}`
+    ];
+
+    let shuffled = templates.sort(() => 0.5 - Math.random());
+    let selected = shuffled.slice(0, 10);
+
+    result.innerHTML = "";
+
+    selected.forEach(title => {
+        let div = document.createElement("div");
+        div.className = "item";
+        div.innerText = title;
+
+        div.onclick = () => {
+            navigator.clipboard.writeText(title);
+            div.innerText = "✅ 已复制：" + title;
+            setTimeout(() => {
+                div.innerText = title;
+            }, 1000);
+        };
+
+        result.appendChild(div);
+    });
+}
+</script>
+
+</body>
+</html>
